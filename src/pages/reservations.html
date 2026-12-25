@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_HEAD-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/output.css">
+  <script>try{if(localStorage.getItem('th_theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="th-header"></header>
+
+  <main class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid gap-10 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-5 space-y-6">
+        <span class="pill bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">Instant Table Booking</span>
+        <h1 class="text-4xl sm:text-5xl font-bold leading-tight text-stone-900 dark:text-stone-50">Reserve your table at Taste Hub.</h1>
+        <p class="text-stone-600 dark:text-stone-400 leading-relaxed">Whether it’s an intimate candlelit dinner, birthday feast, or weekend brunch on our sunlit terrace — pick your slot and we’ll hold your favorite corner.</p>
+
+        <div class="overflow-hidden rounded-3xl aspect-[16/10] shadow-soft border border-stone-200/70 dark:border-stone-800">
+          <img src="/images/hero-spread.jpg" alt="Warm dining table setup at Taste Hub" class="h-full w-full object-cover">
+        </div>
+
+        <div class="card p-5 space-y-3 text-sm">
+          <div class="flex items-center justify-between"><span class="text-stone-500">Location</span><span class="font-semibold">42 Culinary Blvd, Bengaluru</span></div>
+          <div class="flex items-center justify-between"><span class="text-stone-500">Hours</span><span class="font-semibold">11:00 AM – 11:30 PM Daily</span></div>
+          <div class="flex items-center justify-between"><span class="text-stone-500">Seating Zones</span><span class="font-semibold">Indoor · Terrace · Chef’s Bar</span></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-8">
+        <div class="card p-6 sm:p-8">
+          <h2 class="font-display text-2xl font-bold mb-6">Book Your Table</h2>
+          <form id="reservation-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-name" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Full Name *</label>
+                <input id="res-name" name="name" type="text" required class="input-field" placeholder="Your full name">
+              </div>
+              <div>
+                <label for="res-phone" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Phone *</label>
+                <input id="res-phone" name="phone" type="tel" required class="input-field" placeholder="+91 98765 43210">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-email" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Email *</label>
+                <input id="res-email" name="email" type="email" required class="input-field" placeholder="you@email.com">
+              </div>
+              <div>
+                <label for="res-guests" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Guests *</label>
+                <select id="res-guests" name="guests" class="input-field">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8">8 Guests</option>
+                  <option value="10">10 Guests</option>
+                  <option value="12">12 Guests (Private Table)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-date" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Date *</label>
+                <input id="res-date" name="date" type="date" required class="input-field">
+              </div>
+              <div>
+                <label for="res-seating" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Seating Preference</label>
+                <select id="res-seating" name="seating_preference" class="input-field">
+                  <option>Indoor Dining</option>
+                  <option>Terrace Garden</option>
+                  <option>Chef's Counter</option>
+                  <option>Private Booth</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Choose Time Slot *</label>
+              <div id="slot-picker" class="flex flex-wrap gap-2"></div>
+              <input type="hidden" id="res-slot" name="time_slot" value="7:30 PM">
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-occasion" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Occasion (Optional)</label>
+                <select id="res-occasion" name="occasion" class="input-field">
+                  <option value="">Casual Dining</option>
+                  <option>Birthday Dinner</option>
+                  <option>Anniversary</option>
+                  <option>Date Night</option>
+                  <option>Business Meal</option>
+                  <option>Family Celebration</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-requests" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1.5">Special Requests</label>
+                <input id="res-requests" name="special_requests" type="text" class="input-field" placeholder="High chair, window seat, allergies...">
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3.5 text-base">Confirm Reservation Request</button>
+          </form>
+
+          <div id="res-confirmation" class="hidden mt-6 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-5 animate-pop"></div>
+        </div>
+
+        <!-- My Reservations History -->
+        <div id="my-reservations-card" class="hidden card p-6 sm:p-8">
+          <h2 class="font-display text-2xl font-bold mb-4">Your Reservations</h2>
+          <div id="my-reservations-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="th-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/reservations.js"></script>
+</body>
+</html>

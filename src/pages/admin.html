@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_HEAD-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/output.css">
+  <script>try{if(localStorage.getItem('th_theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="th-header"></header>
+
+  <main class="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login Gate -->
+    <div id="admin-login-gate" class="hidden max-w-md mx-auto card p-8 mt-8 animate-slide-up">
+      <div class="text-center mb-6">
+        <span class="pill bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300 mb-3">Restricted Console</span>
+        <h1 class="text-3xl font-bold">Admin Sign In</h1>
+        <p class="text-sm text-stone-500 mt-1">Sign in with <code class="font-mono">admin@gmail.com</code></p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-500 mb-1.5">Admin Email</label>
+          <input id="adm-email" type="email" value="admin@gmail.com" required class="input-field">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-500 mb-1.5">Password</label>
+          <input id="adm-pass" type="password" required placeholder="Enter admin password (default: Admin@123)" class="input-field">
+        </div>
+        <button type="submit" class="btn-primary w-full py-3.5">Access Dashboard</button>
+      </form>
+    </div>
+
+    <!-- Admin Workspace -->
+    <div id="admin-workspace" class="hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Taste Hub Management</p>
+          <h1 class="text-3xl sm:text-4xl font-bold">Admin Control Center</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="/menu" class="btn-secondary py-2 px-4 text-xs">View Storefront</a>
+          <button type="button" id="admin-refresh" class="btn-primary py-2 px-4 text-xs">↻ Refresh</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+        <button type="button" data-atab="dashboard" class="atab-btn pill bg-brand-500 text-white px-5 py-2.5 text-xs shrink-0">📊 Dashboard</button>
+        <button type="button" data-atab="foods" class="atab-btn pill bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-5 py-2.5 text-xs shrink-0">🍽️ Menu &amp; Categories</button>
+        <button type="button" data-atab="offers" class="atab-btn pill bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-5 py-2.5 text-xs shrink-0">🏷️ Offers</button>
+        <button type="button" data-atab="orders" class="atab-btn pill bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-5 py-2.5 text-xs shrink-0">🛵 Orders</button>
+        <button type="button" data-atab="customers" class="atab-btn pill bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-5 py-2.5 text-xs shrink-0">👥 Customers</button>
+        <button type="button" data-atab="reservations" class="atab-btn pill bg-stone-200/70 dark:bg-stone-800 text-stone-700 dark:text-stone-300 px-5 py-2.5 text-xs shrink-0">🪑 Reservations</button>
+      </div>
+
+      <!-- 1. Dashboard -->
+      <section id="pane-dashboard" class="space-y-6">
+        <div id="kpi-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7 card p-6">
+            <h2 class="font-display text-xl font-bold mb-4">Sales &amp; Revenue Trend</h2>
+            <div id="revenue-chart" class="w-full h-64"></div>
+          </div>
+          <div class="lg:col-span-5 card p-6">
+            <h2 class="font-display text-xl font-bold mb-4">Revenue by Category</h2>
+            <div id="category-bars" class="space-y-3.5"></div>
+          </div>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-6 card p-6">
+            <h2 class="font-display text-xl font-bold mb-4">Top-Selling Dishes</h2>
+            <div id="top-dishes" class="space-y-3"></div>
+          </div>
+          <div class="lg:col-span-6 card p-6">
+            <h2 class="font-display text-xl font-bold mb-4">Recent Orders</h2>
+            <div id="dash-recent-orders" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Food Items & Categories -->
+      <section id="pane-foods" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-2xl font-bold">Manage Food Items &amp; Categories</h2>
+          <div class="flex gap-2">
+            <button type="button" id="open-cat-modal" class="btn-secondary py-2 px-4 text-xs">+ New Category</button>
+            <button type="button" id="open-food-modal" class="btn-primary py-2 px-4 text-xs">+ Add Food Item</button>
+          </div>
+        </div>
+        <div id="admin-cat-pills" class="flex flex-wrap gap-2"></div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-100/80 dark:bg-stone-900 text-xs uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="px-5 py-3.5">Dish</th>
+                  <th class="px-4 py-3.5">Category</th>
+                  <th class="px-4 py-3.5">Price</th>
+                  <th class="px-4 py-3.5">Diet / Spice</th>
+                  <th class="px-4 py-3.5">Status</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-foods-tbody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Offers -->
+      <section id="pane-offers" class="hidden space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-display text-2xl font-bold">Offers &amp; Discount Coupons</h2>
+          <button type="button" id="open-offer-modal" class="btn-primary py-2 px-4 text-xs">+ Create Offer</button>
+        </div>
+        <div id="admin-offers-grid" class="grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <!-- 4. Orders -->
+      <section id="pane-orders" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-2xl font-bold">Manage Orders</h2>
+          <select id="admin-order-filter" class="input-field w-auto py-2 px-4 text-xs rounded-full">
+            <option value="all">All Statuses</option>
+            <option>Placed</option><option>Confirmed</option><option>Preparing</option>
+            <option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option>
+          </select>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-100/80 dark:bg-stone-900 text-xs uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="px-5 py-3.5">Order</th>
+                  <th class="px-4 py-3.5">Customer</th>
+                  <th class="px-4 py-3.5">Items</th>
+                  <th class="px-4 py-3.5">Total &amp; Pay</th>
+                  <th class="px-4 py-3.5">Status</th>
+                  <th class="px-5 py-3.5 text-right">Update</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Customers -->
+      <section id="pane-customers" class="hidden space-y-6">
+        <h2 class="font-display text-2xl font-bold">Registered Customers</h2>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-100/80 dark:bg-stone-900 text-xs uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="px-5 py-3.5">Customer</th>
+                  <th class="px-4 py-3.5">Phone / City</th>
+                  <th class="px-4 py-3.5">Orders</th>
+                  <th class="px-4 py-3.5">Total Spent</th>
+                  <th class="px-4 py-3.5">Verified</th>
+                  <th class="px-5 py-3.5 text-right">Access</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Reservations -->
+      <section id="pane-reservations" class="hidden space-y-6">
+        <h2 class="font-display text-2xl font-bold">Table Reservations</h2>
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-stone-100/80 dark:bg-stone-900 text-xs uppercase tracking-wider text-stone-500">
+                <tr>
+                  <th class="px-5 py-3.5">Code</th>
+                  <th class="px-4 py-3.5">Guest</th>
+                  <th class="px-4 py-3.5">Date &amp; Slot</th>
+                  <th class="px-4 py-3.5">Party / Zone</th>
+                  <th class="px-4 py-3.5">Status</th>
+                  <th class="px-5 py-3.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-res-tbody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Food Create/Edit Modal -->
+  <dialog id="food-modal" class="th-modal w-full max-w-2xl mx-auto">
+    <div class="card p-6 sm:p-7 mx-4 shadow-lift max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <h2 id="food-modal-title" class="font-display text-2xl font-bold">Add Food Item</h2>
+        <button type="button" data-close-modal="food-modal" class="h-8 w-8 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-lg">&times;</button>
+      </div>
+      <form id="food-form" class="space-y-4">
+        <input type="hidden" id="ff-id">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Dish Name *</label>
+            <input id="ff-name" required class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Category *</label>
+            <select id="ff-cat" required class="input-field"></select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Price (₹) *</label>
+            <input id="ff-price" type="number" min="1" step="0.01" required class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Compare Price (₹)</label>
+            <input id="ff-compare" type="number" min="0" step="0.01" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Prep Mins</label>
+            <input id="ff-prep" type="number" min="5" value="20" class="input-field">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Image URL *</label>
+            <input id="ff-img" required placeholder="/images/food-pizza.jpg" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Quick Image Preset</label>
+            <select id="ff-img-preset" class="input-field">
+              <option value="">Choose built-in image...</option>
+              <option value="/images/food-pizza.jpg">Wood-Fired Pizza</option>
+              <option value="/images/food-burger.jpg">Smash Burger</option>
+              <option value="/images/food-dessert.jpg">Chocolate Dessert</option>
+              <option value="/images/hero-spread.jpg">Gourmet Table / Biryani</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Description *</label>
+          <textarea id="ff-desc" rows="2" required class="input-field"></textarea>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Diet</label>
+            <select id="ff-veg" class="input-field">
+              <option value="1">Vegetarian</option>
+              <option value="0">Non-Vegetarian</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Spice Level</label>
+            <select id="ff-spice" class="input-field">
+              <option>None</option><option selected>Mild</option><option>Medium</option><option>Hot</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Calories</label>
+            <input id="ff-cal" type="number" min="0" value="650" class="input-field">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6 pt-1 text-sm font-medium">
+          <label class="flex items-center gap-2"><input id="ff-featured" type="checkbox" class="accent-brand-500 w-4 h-4"> Featured on Homepage</label>
+          <label class="flex items-center gap-2"><input id="ff-available" type="checkbox" checked class="accent-herb-500 w-4 h-4"> Available to Order</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" data-close-modal="food-modal" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Save Dish</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Category Modal -->
+  <dialog id="cat-modal" class="th-modal w-full max-w-md mx-auto">
+    <div class="card p-6 mx-4 shadow-lift">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-2xl font-bold">New Category</h2>
+        <button type="button" data-close-modal="cat-modal" class="h-8 w-8 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-lg">&times;</button>
+      </div>
+      <form id="cat-form" class="space-y-4">
+        <input id="cf-name" required placeholder="Category name (e.g., Asian Bowls)" class="input-field">
+        <textarea id="cf-desc" rows="2" placeholder="Short description" class="input-field"></textarea>
+        <input id="cf-img" value="/images/hero-spread.jpg" placeholder="Image URL" class="input-field">
+        <button type="submit" class="btn-primary w-full">Create Category</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Offer Modal -->
+  <dialog id="offer-modal" class="th-modal w-full max-w-md mx-auto">
+    <div class="card p-6 mx-4 shadow-lift">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-2xl font-bold">Create Promo Offer</h2>
+        <button type="button" data-close-modal="offer-modal" class="h-8 w-8 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-lg">&times;</button>
+      </div>
+      <form id="offer-form" class="space-y-3.5">
+        <input id="of-code" required placeholder="CODE (e.g., SAVE15)" class="input-field uppercase font-mono">
+        <input id="of-title" required placeholder="Title (e.g., Midweek 15% Off)" class="input-field">
+        <textarea id="of-desc" rows="2" placeholder="Offer description" class="input-field"></textarea>
+        <div class="grid grid-cols-2 gap-3">
+          <select id="of-type" class="input-field">
+            <option value="percent">Percent (%)</option>
+            <option value="flat">Flat (₹)</option>
+          </select>
+          <input id="of-value" type="number" min="1" required placeholder="Value" class="input-field">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="of-min" type="number" min="0" value="299" placeholder="Min order (₹)" class="input-field">
+          <input id="of-max" type="number" min="0" placeholder="Max disc (₹)" class="input-field">
+        </div>
+        <input id="of-valid" type="date" class="input-field">
+        <button type="submit" class="btn-primary w-full">Save Offer</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer id="th-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

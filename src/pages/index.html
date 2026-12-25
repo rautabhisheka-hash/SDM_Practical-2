@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_HEAD-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/output.css">
+  <script>try{if(localStorage.getItem('th_theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="th-header"></header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-32 -right-32 h-[420px] w-[420px] rounded-full bg-brand-400/15 blur-3xl dark:bg-brand-500/10"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 h-[320px] w-[320px] rounded-full bg-amber-300/20 blur-3xl dark:bg-herb-500/10"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6 space-y-6 animate-slide-up">
+            <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-800 bg-brand-50/90 dark:bg-brand-900/30 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300">
+              <span class="h-2 w-2 rounded-full bg-brand-500 animate-beacon"></span>
+              Free Delivery Above ₹499 · Code: TASTE20
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-stone-900 dark:text-stone-50">
+              Crafted flavors, <span class="text-brand-500 italic">blistered</span> fresh &amp; tracked live to your door.
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed max-w-xl">
+              From 48-hour sourdough wood-fired pizzas and smoked truffle smash burgers to saffron copper-handi biryani — order online in seconds or reserve a cozy table at Taste Hub.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="/menu" class="btn-primary text-base px-7 py-3.5">
+                Explore Menu
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="/reservations" class="btn-secondary text-base px-7 py-3.5">Reserve a Table</a>
+            </div>
+
+            <!-- Trust Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 dark:border-stone-800 max-w-md">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-50">4.9★</p>
+                <p class="text-xs text-stone-500 dark:text-stone-400">Avg. Diner Rating</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-50">26m</p>
+                <p class="text-xs text-stone-500 dark:text-stone-400">Avg. Delivery Time</p>
+              </div>
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-50">18+</p>
+                <p class="text-xs text-stone-500 dark:text-stone-400">Signature Dishes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual with Floating Glass Badges -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative mx-auto max-w-xl">
+              <div class="overflow-hidden rounded-[2rem] shadow-lift border border-stone-200/60 dark:border-stone-800 aspect-[16/11] bg-stone-200 dark:bg-stone-900">
+                <img src="/images/hero-spread.jpg" alt="Taste Hub gourmet dining table spread featuring wood-fired pizza, truffle burger, saffron biryani, and citrus mocktail"
+                     fetchpriority="high" class="h-full w-full object-cover">
+              </div>
+
+              <!-- Floating Live Order Tracker Card -->
+              <div class="hidden sm:flex items-center gap-3 rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xl px-4 py-3 shadow-lift absolute -bottom-6 -left-6 animate-float">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-herb-500 text-white shadow">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-stone-900 dark:text-stone-50">Live Order Tracking</p>
+                  <p class="text-[11px] text-herb-600 dark:text-emerald-400 font-medium">Kitchen Preparing · 18 min ETA</p>
+                </div>
+              </div>
+
+              <!-- Floating Promo Pill -->
+              <div class="hidden sm:flex items-center gap-2.5 rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white/95 dark:bg-surface-darkCard/95 backdrop-blur-xl px-4 py-2.5 shadow-lift absolute -top-5 -right-4 animate-float-delayed">
+                <span class="text-xl">🔥</span>
+                <div>
+                  <p class="text-xs font-extrabold text-brand-600 dark:text-brand-400">20% OFF Today</p>
+                  <p class="text-[11px] text-stone-500 dark:text-stone-400">Use <strong class="font-mono">TASTE20</strong></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Strip -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Browse by Craving</p>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">Explore Our Categories</h2>
+        </div>
+        <a href="/menu" class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">View all →</a>
+      </div>
+      <div id="home-categories" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="skeleton h-36 rounded-3xl"></div>
+        <div class="skeleton h-36 rounded-3xl"></div>
+        <div class="skeleton h-36 rounded-3xl"></div>
+        <div class="skeleton h-36 rounded-3xl"></div>
+        <div class="skeleton h-36 rounded-3xl"></div>
+        <div class="skeleton h-36 rounded-3xl"></div>
+      </div>
+    </section>
+
+    <!-- Chef's Featured Menu -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Most Loved</p>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">Chef’s Signature Dishes</h2>
+        </div>
+        <a href="/menu" class="btn-secondary py-2.5 px-5 text-xs shrink-0">Full Menu →</a>
+      </div>
+      <div id="home-featured" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="skeleton h-80 rounded-3xl"></div>
+        <div class="skeleton h-80 rounded-3xl"></div>
+        <div class="skeleton h-80 rounded-3xl"></div>
+        <div class="skeleton h-80 rounded-3xl"></div>
+      </div>
+    </section>
+
+    <!-- Offers Banner -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 reveal">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-600 via-brand-500 to-amber-500 p-8 sm:p-12 text-white shadow-lift">
+        <div class="pointer-events-none absolute -right-16 -bottom-16 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div class="max-w-xl space-y-3">
+            <span class="pill bg-white/20 text-white backdrop-blur">Limited-Time Dining Deals</span>
+            <h2 class="text-3xl sm:text-4xl font-bold leading-tight">Save up to ₹250 on tonight’s feast.</h2>
+            <p class="text-white/90 text-sm sm:text-base">Apply exclusive coupon codes at checkout or enjoy complimentary delivery on every order above ₹499.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" id="copy-hero-code" class="inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur border border-white/40 px-5 py-3 text-sm font-mono font-bold tracking-wider hover:bg-white/25 transition">
+              TASTE20 · Copy
+            </button>
+            <a href="/offers" class="inline-flex items-center gap-2 rounded-full bg-white text-brand-700 px-6 py-3 text-sm font-bold shadow hover:bg-stone-50 transition">
+              All Offers →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Taste Hub & Live Tracking -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Designed for Joy</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">One seamless app, from first bite to table booking</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="card p-7 reveal">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-300 text-2xl mb-4">🛵</span>
+          <h3 class="font-display text-xl font-bold mb-2">Live Order Tracking</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Watch your meal progress in real time from Placed → Confirmed → Preparing → Out for Delivery → Delivered.</p>
+        </div>
+        <div class="card p-7 reveal">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-herb-100 dark:bg-emerald-900/40 text-herb-600 dark:text-emerald-300 text-2xl mb-4">💳</span>
+          <h3 class="font-display text-xl font-bold mb-2">UPI, Card &amp; Cash</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Flexible online checkout or Cash on Delivery with instant server-side coupon validation and crisp order receipts.</p>
+        </div>
+        <div class="card p-7 reveal">
+          <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 text-2xl mb-4">🪑</span>
+          <h3 class="font-display text-xl font-bold mb-2">Instant Table Booking</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Pick your preferred seating — Indoor Dining, Terrace Garden, or Chef’s Counter — and manage bookings effortlessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Verified Diners</p>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">What People Are Loving</h2>
+        </div>
+      </div>
+      <div id="home-reviews" class="grid gap-6 md:grid-cols-3">
+        <div class="skeleton h-48 rounded-3xl"></div>
+        <div class="skeleton h-48 rounded-3xl"></div>
+        <div class="skeleton h-48 rounded-3xl"></div>
+      </div>
+    </section>
+
+    <!-- Technical Blog Showcase -->
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex items-end justify-between gap-4 mb-8 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Engineering Journal</p>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-bold text-stone-900 dark:text-stone-50">Behind the Tech Stack</h2>
+          <p class="mt-1 text-sm text-stone-600 dark:text-stone-400">Deep dives into low-latency Node.js APIs, SQLite on Vercel, and Technical SEO.</p>
+        </div>
+        <a href="/blog" class="btn-secondary py-2.5 px-5 text-xs shrink-0">Read All →</a>
+      </div>
+      <div id="home-blogs" class="grid gap-6 md:grid-cols-3">
+        <div class="skeleton h-80 rounded-3xl"></div>
+        <div class="skeleton h-80 rounded-3xl"></div>
+        <div class="skeleton h-80 rounded-3xl"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="th-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
