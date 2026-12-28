@@ -10,7 +10,8 @@ function buildSeoHead({
   type = 'website',
   robots = 'index, follow',
   jsonLd = null,
-  baseUrl = ''
+  baseUrl = '',
+  skipGoogleMeta = false
 }) {
   const fullImage = image.startsWith('http') ? image : `${baseUrl}${image}`;
   const tags = [
@@ -21,7 +22,7 @@ function buildSeoHead({
     `<meta name="author" content="Taste Hub">`,
     `<meta name="theme-color" content="#E0531F">`,
     canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : '',
-    GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${escapeHtml(GOOGLE_SITE_VERIFICATION)}">` : '',
+    (!skipGoogleMeta && GOOGLE_SITE_VERIFICATION) ? `<meta name="google-site-verification" content="${escapeHtml(GOOGLE_SITE_VERIFICATION)}">` : '',
     BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${escapeHtml(BING_SITE_VERIFICATION)}">` : '',
     `<meta property="og:site_name" content="Taste Hub">`,
     `<meta property="og:type" content="${escapeHtml(type)}">`,
@@ -46,7 +47,8 @@ function buildSeoHead({
 }
 
 function injectSeo(html, seoOptions, fallbackBody = '') {
-  const head = buildSeoHead(seoOptions);
+  const skipGoogleMeta = /<meta\s+name=["']google-site-verification["']/i.test(html);
+  const head = buildSeoHead(skipGoogleMeta ? { ...seoOptions, skipGoogleMeta: true } : seoOptions);
   let output = html.replace('<!--SEO_HEAD-->', head);
   if (fallbackBody) {
     output = output.replace('<!--SEO_FALLBACK-->', fallbackBody);

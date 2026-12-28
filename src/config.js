@@ -34,7 +34,7 @@ module.exports = {
   JWT_EXPIRES_IN: '7d',
   ADMIN_EMAIL: (process.env.ADMIN_EMAIL || 'admin@gmail.com').toLowerCase(),
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Admin@123',
-  GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION || '',
+  GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION || 'fnduToRAG-DqHX8qRtqRKBVP3BKmZUeowREAHwuLoIQ',
   BING_SITE_VERIFICATION: process.env.BING_SITE_VERIFICATION || '',
   INDEXNOW_KEY: process.env.INDEXNOW_KEY || 'tastehub-indexnow-2026-key',
   ORDER_STATUSES: ['Placed', 'Confirmed', 'Preparing', 'Out for Delivery', 'Delivered', 'Cancelled'],
