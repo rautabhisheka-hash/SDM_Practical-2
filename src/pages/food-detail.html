@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!--SEO_HEAD-->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/output.css">
+  <script>try{if(localStorage.getItem('th_theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="th-header"></header>
+  <!--SEO_FALLBACK-->
+  <main class="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <nav class="text-xs font-medium text-stone-500 dark:text-stone-400 mb-6 flex items-center gap-2" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-brand-500">Home</a><span>/</span>
+      <a href="/menu" class="hover:text-brand-500">Menu</a><span>/</span>
+      <span id="crumb-name" class="text-stone-800 dark:text-stone-200">Loading...</span>
+    </nav>
+
+    <div id="food-detail-root" class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6 skeleton aspect-[4/3] rounded-[2rem]"></div>
+      <div class="lg:col-span-6 space-y-4">
+        <div class="skeleton h-8 w-32 rounded-full"></div>
+        <div class="skeleton h-12 w-3/4 rounded-2xl"></div>
+        <div class="skeleton h-24 w-full rounded-2xl"></div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section class="mt-16 pt-12 border-t border-stone-200/80 dark:border-stone-800">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="card p-7 sticky top-24">
+            <h2 class="font-display text-2xl font-bold text-stone-900 dark:text-stone-50">Leave a Review</h2>
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-1 mb-5">Tried this dish? Share your rating with fellow diners.</p>
+            <form id="review-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-2">Your Rating</label>
+                <div id="star-picker" class="flex items-center gap-1.5"></div>
+                <input type="hidden" id="review-rating" value="5">
+              </div>
+              <div>
+                <label for="review-title" class="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">Headline</label>
+                <input id="review-title" type="text" maxlength="100" placeholder="e.g., Crispy crust perfection" class="input-field">
+              </div>
+              <div>
+                <label for="review-comment" class="block text-xs font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300 mb-1.5">Your Review</label>
+                <textarea id="review-comment" rows="3" required minlength="6" placeholder="What did you love about the flavors, portion, or packaging?" class="input-field"></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full">Submit Review</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-display text-2xl font-bold text-stone-900 dark:text-stone-50">Customer Reviews</h2>
+            <span id="review-summary" class="text-sm font-semibold text-brand-600 dark:text-brand-400"></span>
+          </div>
+          <div id="reviews-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related Dishes -->
+    <section class="mt-16">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900 dark:text-stone-50 mb-6">You Might Also Crave</h2>
+      <div id="related-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+  </main>
+
+  <footer id="th-footer"></footer>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/food-detail.js"></script>
+</body>
+</html>
